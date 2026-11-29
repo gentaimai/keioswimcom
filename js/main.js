@@ -51,6 +51,8 @@ if (hs) {
     dots.forEach((d, n) => d.classList.toggle('is-on', n === i));
     // 最後のステップではスクロール指示を消す
     if (scrollHint) scrollHint.style.opacity = i >= slides.length - 1 ? '0' : '';
+    // fx.js（GSAP）が中身の出し方を受け持つ
+    hs.dispatchEvent(new CustomEvent('hs:change', { detail: { index: i, slide: slides[i] } }));
   };
 
   const update = () => {
@@ -71,7 +73,10 @@ if (hs) {
 // ---- スクロールで表示 ----
 const targets = document.querySelectorAll('.reveal');
 
-if ('IntersectionObserver' in window) {
+// fx.js が動いているときは GSAP ScrollTrigger が受け持つ
+if (document.documentElement.classList.contains('has-fx')) {
+  // 何もしない
+} else if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
