@@ -65,6 +65,7 @@ if (hs) {
   const show = (i) => {
     if (i === current) return;
     current = i;
+    if (i > 0) hs.classList.add('is-ready');
     slides.forEach((s, n) => s.classList.toggle('is-active', n === i));
     dots.forEach((d, n) => d.classList.toggle('is-on', n === i));
     // 最後のステップではスクロール指示を消す
@@ -124,3 +125,31 @@ document.querySelectorAll('.vplayer').forEach((btn) => {
     frame.focus();
   });
 });
+
+// ---- 写真は必要になってから読み込む ----
+// ファーストビューの2・3枚目：最初の表示が終わってから
+if (hs) {
+  const ready = () => hs.classList.add('is-ready');
+  if (document.readyState === 'complete') ready();
+  else window.addEventListener('load', ready, { once: true });
+}
+// 文章の背景写真：画面に近づいてから
+const photoCards = document.querySelectorAll('.es');
+if ('IntersectionObserver' in window) {
+  const photoObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-near');
+        photoObserver.unobserve(entry.target);
+      });
+    },
+    { rootMargin: '600px 0px' }
+  );
+  photoCards.forEach((el) => photoObserver.observe(el));
+} else {
+  photoCards.forEach((el) => el.classList.add('is-near'));
+}
+
+// iPhone で、押している間の見た目（:active）が出るようにする
+document.addEventListener('touchstart', () => {}, { passive: true });

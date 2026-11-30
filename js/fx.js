@@ -1,5 +1,5 @@
 /* ============================================================
-   動きの演出（GSAP + ScrollTrigger / Lenis / Motion）
+   動きの演出（GSAP + ScrollTrigger / Lenis）
    - ライブラリは js/vendor/ に同梱（ビルド不要の静的サイトのため）
    - 「動きを減らす」設定の端末と、ライブラリが読めなかった場合は
      何もせず、main.js の従来の表示（CSS の .reveal）に任せる
@@ -7,17 +7,6 @@
 (() => {
   const root = document.documentElement;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // ---- Motion：押したときの手応え（全端末・動きを減らす設定でも縮小のみ控えめに） ----
-  if (window.Motion && !reduce) {
-    const { press, animate } = window.Motion;
-    const spring = { type: 'spring', stiffness: 700, damping: 32 };
-    press('.btn, .nav-cta, .pillar, .vplayer, .itv-toggle, .pdf-link, .btn-form, .btn-ig', (el) => {
-      // CSS の hover（transform: translateY）とぶつからないよう、独立した scale プロパティを動かす
-      animate(el, { scale: 0.97 }, spring);
-      return () => animate(el, { scale: 1 }, spring);
-    });
-  }
 
   if (reduce || !window.gsap || !window.ScrollTrigger) return;
 
@@ -29,8 +18,9 @@
   const EASE = 'expo.out';
 
   // ---- Lenis：スクロールの止まり方をなめらかに ----
-  // タッチ端末はネイティブのまま（syncTouch: false が既定）
-  if (window.Lenis) {
+  // マウスで操作する端末だけで読み込む。タッチ端末は元々ネイティブのスクロールのまま
+  // なので読み込まず、アンカー移動は CSS の scroll-behavior に任せる
+  const startLenis = () => {
     const header = document.querySelector('.site-header');
     const lenis = new window.Lenis({
       anchors: { offset: -((header && header.offsetHeight) || 76) },
@@ -41,6 +31,12 @@
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((time) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
+  };
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const script = document.createElement('script');
+    script.src = 'js/vendor/lenis.min.js?v=1.3.29';
+    script.onload = startLenis;
+    document.head.append(script);
   }
 
   // ---- 見出し：行ごとにマスクの下からせり上げる ----

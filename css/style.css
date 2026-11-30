@@ -62,8 +62,6 @@ a { color: inherit; }
 }
 .container-narrow { width: min(100% - 48px, 820px); }
 
-.sp-only { display: none; }
-
 .sr-only {
   position: absolute;
   width: 1px; height: 1px;
@@ -80,7 +78,6 @@ a { color: inherit; }
   opacity: .9;
 }
 .note.center { text-align: center; }
-.ph { color: var(--ink-soft); font-style: italic; }
 [data-placeholder] { color: var(--line) !important; }
 
 /* ---------- Header ---------- */
@@ -233,23 +230,10 @@ a { color: inherit; }
 .btn:hover { transform: translateY(-2px); }
 .btn-primary { background: var(--red); color: #fff; }
 .btn-primary:hover { background: var(--red-dark); }
-.btn-ghost {
-  background: rgba(255,255,255,.12);
-  color: #fff;
-  border: 1px solid rgba(255,255,255,.45);
-}
-.btn-ghost:hover { background: rgba(255,255,255,.22); }
 .btn-outline { border: 1px solid rgba(255,255,255,.5); color: #fff; }
 .btn-outline:hover { background: rgba(255,255,255,.14); }
 
 /* ---------- Hero ---------- */
-.hero {
-  position: relative;
-  background: linear-gradient(160deg, var(--navy-900) 0%, var(--navy-700) 55%, var(--blue-600) 100%);
-  color: #fff;
-  overflow: hidden;
-  padding: 116px 0 148px;
-}
 .hero-bg { position: absolute; inset: 0; opacity: .35; }
 .hero-bg .lane {
   position: absolute;
@@ -269,30 +253,6 @@ a { color: inherit; }
   50%      { transform: translateX(3%);  opacity: .7; }
 }
 
-.hero-inner { position: relative; z-index: 2; }
-.hero-eyebrow {
-  font-size: .72rem;
-  letter-spacing: .34em;
-  color: var(--blue-400);
-  font-weight: 700;
-  margin: 0 0 26px;
-}
-.hero-title {
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 5.2vw, 3.7rem);
-  line-height: 1.45;
-  font-weight: 600;
-  margin: 0 0 30px;
-  letter-spacing: .04em;
-}
-.hero-lead {
-  font-size: clamp(.95rem, 1.6vw, 1.05rem);
-  max-width: 42em;
-  margin: 0 0 44px;
-  color: rgba(255,255,255,.9);
-}
-.hero-actions { display: flex; flex-wrap: wrap; gap: 16px; }
-
 .hero-wave {
   position: absolute;
   left: 0; right: 0; bottom: -1px;
@@ -305,9 +265,6 @@ a { color: inherit; }
 /* ---------- Section base ---------- */
 .section { padding: 100px 0; }
 .section-tint { background: var(--bg-tint); }
-.section-dark { background: var(--navy-900); color: #fff; }
-.section-dark .section-lead,
-.section-dark .note { color: rgba(255,255,255,.72); }
 
 .section-head { max-width: 44em; margin: 0 0 54px; }
 .section-eyebrow {
@@ -317,7 +274,6 @@ a { color: inherit; }
   color: var(--red);
   margin: 0 0 16px;
 }
-.section-dark .section-eyebrow { color: var(--blue-400); }
 /* 語句のかたまりを途中で折らずに、かたまり単位で改行させる */
 .nw { display: inline-block; }
 
@@ -342,7 +298,7 @@ a { color: inherit; }
 .pillar-title, .pillar-sub, .pillar-catch,
 .es-title, .es-text,
 .sup-label, .sup-title, .cf-label, .cf-title,
-.dt-title, .dt-msg, .dt-note,
+.dt-title, .dt-note,
 .cs-q, .cs-day-h, .cg-title, .pdf-text,
 .hs-copy, .hs-body, .st-lead, .st-main, .st-sub,
 .parents-title, .parents-lead,
@@ -362,7 +318,7 @@ a { color: inherit; }
   text-wrap: balance;
 }
 .pg-lead, .pg-note, .section-lead, .pillar-catch, .pillar-sub,
-.es-text, .dt-msg, .dt-note, .cg-list li, .hs-body,
+.es-text, .dt-note, .cg-list li, .hs-body,
 .st-sub, .parents-lead, .pcard p, .dorm-note, .contact-box > p, .cs-a {
   text-wrap: pretty;
 }
@@ -468,94 +424,6 @@ body { line-break: strict; }
 /* ============================================================
    01. なぜ両立できるのか
    ============================================================ */
-.facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 2px;
-  background: var(--line);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-  margin-bottom: 46px;
-}
-.fact {
-  background: #fff;
-  padding: 32px 24px;
-  text-align: center;
-}
-.fact-label {
-  display: block;
-  font-size: .72rem;
-  font-weight: 700;
-  letter-spacing: .16em;
-  color: var(--red);
-  margin-bottom: 12px;
-}
-.fact-num {
-  display: block;
-  font-family: var(--font-serif);
-  font-size: clamp(1.9rem, 4.4vw, 2.9rem);
-  font-weight: 700;
-  color: var(--navy-800);
-  line-height: 1.25;
-}
-.fact-sub {
-  display: block;
-  font-size: .78rem;
-  color: var(--ink-soft);
-  margin-top: 8px;
-}
-
-.reasons {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-.reason {
-  position: relative;
-  padding: 28px 26px 26px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--navy-800);
-  border-radius: var(--radius);
-}
-.reason-no {
-  display: inline-grid;
-  place-items: center;
-  width: 30px; height: 30px;
-  border-radius: 50%;
-  background: var(--navy-800);
-  color: #fff;
-  font-family: var(--font-serif);
-  font-size: .88rem;
-  font-weight: 700;
-  margin-bottom: 14px;
-}
-.reason h3 { margin: 0 0 10px; font-size: 1.02rem; line-height: 1.6; }
-.reason p { margin: 0; font-size: .89rem; color: var(--ink-soft); }
-
-.scroll-hint {
-  text-align: center;
-  margin: 46px 0 0;
-  font-size: .87rem;
-  font-weight: 700;
-}
-.scroll-hint a {
-  text-decoration: none;
-  border-bottom: 1px solid var(--red);
-  padding-bottom: 3px;
-}
-.scroll-hint a:hover { color: var(--red); }
-.scroll-hint span {
-  display: block;
-  margin-top: 10px;
-  color: var(--red);
-  animation: bob 1.8s ease-in-out infinite;
-}
-@keyframes bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(6px); }
-}
 
 /* ---------- コーチ ---------- */
 .coach {
@@ -836,30 +704,6 @@ body { line-break: strict; }
   color: var(--ink-soft);
 }
 .cert-fields dd { margin: 0; font-size: .9rem; font-weight: 600; color: var(--ink); }
-
-.cert-quote {
-  margin: 0 0 28px;
-  padding: 24px 18px;
-  text-align: center;
-  font-family: var(--font-serif);
-  font-size: clamp(1.05rem, 2.6vw, 1.4rem);
-  line-height: 1.85;
-  letter-spacing: .05em;
-  color: var(--navy-800);
-  border-top: 1px solid var(--gold);
-  border-bottom: 1px solid var(--gold);
-}
-.cert-quote::before,
-.cert-quote::after {
-  color: var(--gold);
-  font-size: 1.4em;
-  line-height: 0;
-  vertical-align: -.12em;
-}
-.cert-quote::before { content: "\300C"; }
-.cert-quote::after  { content: "\300D"; }
-
-.itv-body p { margin: 0 0 18px; font-size: .93rem; color: var(--ink-soft); }
 
 /* 体験記本文（4問構成） */
 .cert-story {
@@ -1833,18 +1677,19 @@ body { line-break: strict; }
 .hs-bg-1, .hs-bg-2, .hs-bg-3 {
   background-image:
     linear-gradient(180deg, rgba(6,24,47,.6) 0%, rgba(6,24,47,.78) 42%, rgba(6,24,47,.92) 100%),
-    var(--shot), var(--fallback);
+    var(--shot, linear-gradient(transparent, transparent)), var(--fallback);
 }
 /* TODO: 慶應ジャージのバックショット撮影後に差し替え（暫定でプール全景を使用） */
 .hs-bg-1 {
   --shot: url("../images/facility/pool.webp");
   --fallback: linear-gradient(155deg, #06182f 0%, #103459 55%, #1b6ca8 100%);
 }
-.hs-bg-2 {
+/* 2枚目・3枚目の写真は、ページを開いた後に読み込む（js/main.js） */
+.hs.is-ready .hs-bg-2 {
   --shot: url("../images/hero/slide2.webp");
   --fallback: linear-gradient(200deg, #0a2545 0%, #1b6ca8 60%, #4a9fd8 100%);
 }
-.hs-bg-3 {
+.hs.is-ready .hs-bg-3 {
   --shot: url("../images/hero/slide3.webp");
   --fallback: linear-gradient(140deg, #06182f 0%, #12325a 50%, #0a2545 100%);
 }
@@ -1858,12 +1703,6 @@ body { line-break: strict; }
   line-height: 1.45;
   letter-spacing: .05em;
   text-shadow: 0 2px 24px rgba(0,0,0,.35);
-}
-.hs-sub {
-  margin: 0;
-  font-size: clamp(.92rem, 1.8vw, 1.1rem);
-  color: rgba(255,255,255,.9);
-  letter-spacing: .04em;
 }
 .hs-en {
   margin: 0;
@@ -1985,6 +1824,8 @@ body { line-break: strict; }
   }
   .fc-grid::-webkit-scrollbar { display: none; }
   .fc-card {
+    /* 動く写真の上のぼかしは重いので、スマホでは使わない */
+    backdrop-filter: none;
     flex: 0 0 76%;
     scroll-snap-align: start;
     padding: 13px 13px 12px;
@@ -2227,51 +2068,13 @@ body { line-break: strict; }
 /* ============================================================
    施設・環境
    ============================================================ */
-.ph-frame { margin: 0; }
-.ph-frame.is-wide { grid-column: span 3; }
-.ph-frame img,
-.ph-empty {
-  width: 100%;
-  /* height属性が指定されているため、aspect-ratioを効かせるには auto が必要 */
-  height: auto;
-  aspect-ratio: 16 / 10;
-  border-radius: var(--radius);
-  object-fit: cover;
-  display: block;
-}
-.ph-frame.is-wide img,
-.ph-frame.is-wide .ph-empty { aspect-ratio: 21 / 9; }
-.ph-empty {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 8px;
-  background: linear-gradient(150deg, var(--navy-700), var(--blue-600));
-  color: rgba(255,255,255,.75);
-}
-.ph-empty span {
-  font-size: .72rem;
-  font-weight: 700;
-  letter-spacing: .26em;
-  text-indent: .26em;
-}
-.ph-empty small { font-size: .7rem; color: rgba(255,255,255,.6); }
-.ph-empty.is-pending {
-  background: var(--bg-tint);
-  border: 1px dashed var(--line);
-  color: var(--ink-soft);
-}
-.ph-empty.is-pending small { color: var(--ink-soft); }
-.ph-frame figcaption {
-  margin-top: 9px;
-  font-size: .8rem;
-  color: var(--ink-soft);
-}
 
 /* 施設紹介。写真を背景に敷き、暗いグラデーションの上に文字を載せる */
 .env-shots { display: grid; gap: 18px; }
 .es {
   position: relative;
+  /* 写真が読み込まれる前も白文字が読めるように */
+  background: var(--navy-800);
   isolation: isolate;
   overflow: hidden;
   border-radius: var(--radius);
@@ -2286,7 +2089,7 @@ body { line-break: strict; }
   background-image:
     /* 文字が載る下側を濃くして可読性を確保する */
     linear-gradient(180deg, rgba(6,24,47,.12) 0%, rgba(6,24,47,.55) 45%, rgba(6,24,47,.9) 100%),
-    var(--shot);
+    var(--shot, linear-gradient(transparent, transparent));
   background-size: cover;
   background-position: center;
   transform: scale(1.02);
@@ -2295,19 +2098,19 @@ body { line-break: strict; }
 .es:hover .es-bg { transform: scale(1.06); }
 /* url() を含むカスタムプロパティは、変数を使う側（このCSS）を基準に
    解決されるため、パスはここで持つ */
-.es-1 { --shot: url("../images/facility/pool.webp"); }
+.es-1.is-near { --shot: url("../images/facility/pool.webp"); }
 /* 元写真は正方形。他と同じ帯の高さだと中央の細い一帯しか映らず、
    プールだと分かりにくいので、ここだけ高くして天井〜レーンまで見せる */
 .es-1 { min-height: clamp(340px, 52vw, 580px); }
 .es-1 .es-bg {
   background-image:
     linear-gradient(180deg, rgba(6,24,47,0) 0%, rgba(6,24,47,.1) 50%, rgba(6,24,47,.88) 100%),
-    var(--shot);
+    var(--shot, linear-gradient(transparent, transparent));
   background-position: 50% 56%;
 }
-.es-2 { --shot: url("../images/facility/startblock.webp"); }
+.es-2.is-near { --shot: url("../images/facility/startblock.webp"); }
 /* 帯状に切り取られるので、選手が入る位置に寄せる */
-.es-3 { --shot: url("../images/facility/gym-training.webp"); }
+.es-3.is-near { --shot: url("../images/facility/gym-training.webp"); }
 .es-3 .es-bg { background-position: 50% 32%; }
 .es-body {
   position: relative;
@@ -2451,7 +2254,6 @@ body { line-break: strict; }
   font-weight: 600;
   letter-spacing: .05em;
 }
-.dt-msg { margin: 0; font-size: .84rem; line-height: 1.8; color: var(--ink-soft); }
 /* グラフの下に添える補足 */
 .dt-note {
   margin: 20px 0 0;
@@ -2566,31 +2368,16 @@ body { line-break: strict; }
 /* ============================================================
    指導体制
    ============================================================ */
-.sys-no {
-  display: inline-grid;
-  place-items: center;
-  width: 32px; height: 32px;
-  border-radius: 50%;
-  background: var(--navy-800);
-  color: #fff;
-  font-family: var(--font-serif);
-  font-size: .9rem;
-  font-weight: 700;
-  margin-bottom: 14px;
-}
 
 @media (max-width: 900px) {
-  .ph-frame.is-wide { grid-column: span 2; }
   .dt-grid { grid-template-columns: 1fr; }
   .dt-card.is-wide { grid-column: span 1; }
 }
 
 @media (max-width: 780px) {
-  .ph-frame figcaption { margin-top: 7px; font-size: .74rem; }
   .dt-card { padding: 22px 18px 18px; }
   .dt-body { grid-template-columns: 118px minmax(0, 1fr); gap: 16px; }
   .dt-title { font-size: 1.05rem; }
-  .dt-msg { font-size: .8rem; }
   .lg-val { font-size: 1.1rem; }
   .bars li { grid-template-columns: 6.4em minmax(0, 1fr); gap: 9px; }
   .br-name { font-size: .76rem; }
@@ -2599,7 +2386,6 @@ body { line-break: strict; }
 }
 
 @media (max-width: 420px) {
-  .ph-frame.is-wide { grid-column: span 1; }
   /* justify-items で中央寄せすると棒グラフの幅まで縮んでしまうため、
      ドーナツ側だけ margin で中央に置く */
   .dt-body { grid-template-columns: minmax(0, 1fr); }
@@ -2619,8 +2405,7 @@ body { line-break: strict; }
   position: sticky;
   top: 68px;
   z-index: 90;
-  background: rgba(255, 255, 255, .96);
-  backdrop-filter: blur(10px);
+  background: #fff;
   border-bottom: 1px solid var(--line);
 }
 .pagenav-inner {
@@ -2811,7 +2596,7 @@ html:not(.has-fx) .reveal { transition: opacity .7s var(--ease-out), transform .
   html { scroll-behavior: auto; }
   .reveal:not(.is-visible) { opacity: 1; transform: none; }
   html:not(.has-fx) .reveal { transition: none; }
-  .hero-bg .lane, .scroll-hint span { animation: none; }
+  .hero-bg .lane { animation: none; }
   .btn:hover, .itv:hover { transform: none; }
 }
 
@@ -2832,7 +2617,6 @@ html:not(.has-fx) .reveal { transition: opacity .7s var(--ease-out), transform .
   .brand-logo { width: 34px; }
   .brand-en { font-size: .82rem; letter-spacing: .06em; }
   .brand-main { font-size: .56rem; letter-spacing: 0; }
-  .brand-sub { font-size: .62rem; }
   .nav-actions { gap: 7px; }
   .nav-ig { width: 32px; height: 32px; }
   .nav-ig svg { width: 22px; height: 22px; }
@@ -2842,8 +2626,6 @@ html:not(.has-fx) .reveal { transition: opacity .7s var(--ease-out), transform .
 @media (max-width: 900px) {
   .coach { grid-template-columns: 1fr; gap: 34px; }
   .coach-photo { max-width: 280px; }
-  .facts { grid-template-columns: 1fr; }
-  .reasons { grid-template-columns: 1fr; }
   .parents-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
@@ -2863,7 +2645,6 @@ html:not(.has-fx) .reveal { transition: opacity .7s var(--ease-out), transform .
   .coach { gap: 24px; }
   .coach-photo { max-width: 190px; }
 
-  .sp-only { display: inline; }
   .container { width: min(100% - 36px, var(--wrap)); }
 
   .nav-toggle { display: flex; }
@@ -2906,7 +2687,6 @@ html:not(.has-fx) .reveal { transition: opacity .7s var(--ease-out), transform .
   .nav a { padding: 15px 28px; border-bottom: 1px solid var(--line); font-size: .88rem; }
   .nav a::after { display: none; }
 
-  .hero { padding: 74px 0 116px; }
   .section { padding: 68px 0; }
   .section-head { margin-bottom: 38px; }
 
@@ -2950,7 +2730,6 @@ html:not(.has-fx) .reveal { transition: opacity .7s var(--ease-out), transform .
   .cert-region { font-size: .66rem; padding: 2px 9px; }
   .cert-fields { grid-template-columns: 1fr; }
   .cert-fields > div { grid-template-columns: 1fr; gap: 2px; padding: 9px 0; }
-  .cert-quote { padding: 20px 6px; }
   .cert-issuer { font-size: .7rem; }
 
   /* タイムテーブル */
@@ -2967,7 +2746,7 @@ html:not(.has-fx) .reveal { transition: opacity .7s var(--ease-out), transform .
   .step h3 { margin: 0; }
   .step p { grid-column: 2; }
   .contact-box { padding: 38px 22px 32px; }
-  .contact-actions .btn, .hero-actions .btn { width: 100%; text-align: center; }
+  .contact-actions .btn { width: 100%; text-align: center; }
 }
 
 /* 狭い端末では和名を落として英字だけ残す */
@@ -3136,12 +2915,12 @@ main:focus { outline: none; }
   .es-bg {
     background-image:
       linear-gradient(180deg, rgba(6,24,47,.5) 0%, rgba(6,24,47,.68) 45%, rgba(6,24,47,.92) 100%),
-      var(--shot);
+      var(--shot, linear-gradient(transparent, transparent));
   }
   .es-1 .es-bg {
     background-image:
       linear-gradient(180deg, rgba(6,24,47,0) 0%, rgba(6,24,47,.5) 38%, rgba(6,24,47,.92) 100%),
-      var(--shot);
+      var(--shot, linear-gradient(transparent, transparent));
   }
 
   /* 長い文章は中央そろえにせず、左そろえで読みやすくする */
@@ -3163,3 +2942,8 @@ main:focus { outline: none; }
 /* 部名（和文）はヘッダーでいちばん小さかったので少し大きくする */
 .brand-main { font-size: .66rem; }
 @media (max-width: 940px) { .brand-main { font-size: .6rem; } }
+
+/* 押したときの手応え（以前は Motion ライブラリで行っていたもの） */
+@media (prefers-reduced-motion: no-preference) {
+  :where(.btn, .nav-cta, .pillar, .vplayer, .itv-toggle, .pdf-link, .btn-form, .btn-ig):active { scale: .97; }
+}
