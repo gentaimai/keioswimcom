@@ -76,6 +76,23 @@
   .panel.is-photo { background: linear-gradient(rgba(6,24,47,.55), rgba(6,24,47,.55)), url("images/facility/pool.jpg") center / cover; }
   .panel.is-photo .variants a[aria-current] { color: #06182f; }
 
+  /* 直し案：ファーストビューで sticky / fixed を使わない */
+  .shot { position: relative; display: grid; place-content: center; justify-items: center; gap: 22px;
+    background: center / cover; color: #fff; font-size: 26px; font-weight: 800; text-align: center;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
+  .stack .shot { height: 100vh; height: 100lvh; }
+  /* 固定の見た目：スクロール量と同じだけ、中身を下へ動かして追いかけさせる */
+  .pin { height: 340vh; overflow: clip; background: #06182f; view-timeline: --pin block; }
+  .pin-stage { position: relative; height: 100vh; height: 100lvh;
+    animation: pin-follow linear both; animation-timeline: --pin; animation-range: contain; }
+  .pin-stage .shot { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .4s, visibility .4s; }
+  .pin-stage .shot.is-active { opacity: 1; visibility: visible; }
+  @keyframes pin-follow { to { transform: translateY(calc(340vh - 100dvh)); } }
+  .switch { display: flex; gap: 10px; font-size: 16px; text-shadow: none; }
+  .switch a { display: grid; place-items: center; width: 52px; height: 44px; border: 2px solid #fff; border-radius: 8px; color: #fff; text-decoration: none; }
+  .switch a[aria-current] { background: #fff; color: #06182f; }
+  .panel.is-after { min-height: 0; padding-top: 32px; }
+
   .probe { position: absolute; visibility: hidden; pointer-events: none; top: 0; left: 0; width: 0; }
 </style>
 </head>
@@ -83,7 +100,7 @@
 
 <div class="panel">
   <h1 id="title"></h1>
-  <p>第3版。G・H・I を試してください。切り替えたら一度再読み込みし、一番上から下へスクロールして、下が透けるか帯になるかを見てください。</p>
+  <p>第4版。J・K・L を試してください。切り替えたら一度再読み込みし、一番上から下へスクロールして、上と下が透けるかを見てください。</p>
   <ul class="variants" id="variants"></ul>
   <pre class="readout" id="readout"></pre>
 </div>
@@ -102,6 +119,9 @@
     g: { name: 'G　直し案：Aの一番上に色分けの線', header: null, hero: false, nav: false, breaker: true },
     h: { name: 'H　直し案：一番上が写真', header: null, hero: false, nav: false, photo: true },
     i: { name: 'I　直し案：今のサイトに色分けの線', header: 'bar', hero: true, nav: true, breaker: true },
+    j: { name: 'J　写真を固定しない＋今のヘッダー', header: 'bar', nav: true, breaker: true, flow: 'stack' },
+    k: { name: 'K　写真を固定しない＋浮いたヘッダー', header: 'floating', nav: true, flow: 'stack' },
+    l: { name: 'L　固定の見た目のまま＋浮いたヘッダー', header: 'floating', nav: true, flow: 'pin' },
   };
   const param = new URLSearchParams(location.search).get('v');
   const key = Object.hasOwn(VARIANTS, param) ? param : 'a';
@@ -144,6 +164,39 @@
       '<div class="track"><div class="stage">固定ヒーロー</div></div>';
   }
 
+  if (v.flow) {
+    const hero = document.getElementById('hero');
+    const panel = document.querySelector('.panel');
+    const photos = ['images/facility/pool.jpg', 'images/hero/slide2.jpg', 'images/hero/slide3.jpg'];
+    const links = ['j', 'k', 'l'].map((k) =>
+      `<a href="?v=${k}"${k === key ? ' aria-current="page"' : ''}>${k.toUpperCase()}</a>`).join('');
+    const shots = photos.map((src, n) => `
+      <div class="shot${n === 0 ? ' is-active' : ''}" style="background-image: linear-gradient(rgba(6,24,47,.35), rgba(6,24,47,.35)), url('${src}')">
+        <span>${v.name.slice(0, 1)}　写真 ${n + 1}</span>
+        ${n === 0 ? `<nav class="switch">${links}</nav>` : ''}
+      </div>`).join('');
+    hero.innerHTML = v.flow === 'pin'
+      ? `<div class="pin"><div class="pin-stage">${shots}</div></div>`
+      : `<div class="stack">${shots}</div>`;
+    panel.before(hero);
+    panel.classList.add('is-after');
+
+    // 固定の見た目の版は、進み具合に合わせて写真を切り替える
+    if (v.flow === 'pin') {
+      const track = hero.querySelector('.pin');
+      const slides = [...hero.querySelectorAll('.shot')];
+      const update = () => {
+        const rect = track.getBoundingClientRect();
+        const total = rect.height - innerHeight;
+        const progress = total > 0 ? Math.min(Math.max(-rect.top / total, 0), 1) : 0;
+        const index = Math.min(Math.floor(progress * slides.length), slides.length - 1);
+        slides.forEach((s, n) => s.classList.toggle('is-active', n === index));
+      };
+      addEventListener('scroll', update, { passive: true });
+      update();
+    }
+  }
+
   const stripes = document.getElementById('stripes');
   for (let i = 1; i <= 30; i++) {
     const s = document.createElement('div');
@@ -166,6 +219,7 @@
     const safari = navigator.userAgent.match(/Version\/([\d.]+)/);
     document.getElementById('readout').textContent = [
       'Safari: ' + (safari ? safari[1] : '不明'),
+      'スクロール連動の動き: ' + (CSS.supports('animation-timeline: view()') ? '対応' : '非対応'),
       '画面: ' + screen.width + ' × ' + screen.height,
       '表示領域: ' + innerWidth + ' × ' + innerHeight,
       'svh / dvh / lvh: ' + ['100svh', '100dvh', '100lvh'].map(measure).join(' / '),
