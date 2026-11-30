@@ -305,7 +305,8 @@ a { color: inherit; }
 .vp-title, .wk-th, .wk-cell, .cc-cat,
 .dorm-note, .cert-title, .coach-role,
 .faq summary, .contact-box h2, .contact-box h3, .pcard h3,
-.fb-title, .fb-text, .cb-lead, .cb-text, .cb-dm {
+.fb-title, .fb-text, .cb-lead, .cb-text,
+.dm-lead, .dm-step, .dm-hint, .cg-list li {
   word-break: keep-all;
   overflow-wrap: break-word;
 }
@@ -319,7 +320,7 @@ a { color: inherit; }
 }
 .pg-lead, .pg-note, .section-lead, .pillar-catch, .pillar-sub,
 .es-text, .dt-note, .cg-list li, .hs-body,
-.st-sub, .parents-lead, .pcard p, .dorm-note, .cb-dm, .cs-a {
+.st-sub, .parents-lead, .pcard p, .dorm-note, .dm-lead, .cs-a {
   text-wrap: pretty;
 }
 /* keep-all は「折り返せない最小幅」を押し上げるため、
@@ -1337,8 +1338,7 @@ body { line-break: strict; }
   letter-spacing: .04em;
 }
 .cb-text { font-size: .95rem; line-height: 1.7; color: rgba(255, 255, 255, .92); }
-.cb-text strong, .cb-dm strong { color: #fff; border-bottom: 2px solid var(--red); }
-.cb-dm { margin: -8px 0 24px; color: rgba(255, 255, 255, .9); font-size: .95rem; }
+.cb-text strong { color: #fff; border-bottom: 2px solid var(--red); }
 @media (max-width: 560px) {
   .cb-points li { grid-template-columns: minmax(0, 1fr); }
 }
@@ -1357,40 +1357,86 @@ body { line-break: strict; }
   vertical-align: 1px;
 }
 
-/* DMのコピペ用フォーマット（紺のカードの中に置く） */
-.dm-format {
-  margin: 0 0 30px;
-  padding: 22px 24px 20px;
-  background: rgba(255, 255, 255, .08);
-  border: 1px solid rgba(255, 255, 255, .22);
-  border-radius: var(--radius);
-  text-align: left;
-}
-.dm-intro {
-  margin: 0 0 16px;
-  font-size: .88rem;
-  line-height: 1.8;
-  color: rgba(255, 255, 255, .9);
-}
-.dm-sub { font-size: .8rem; color: rgba(255, 255, 255, .6); }
-.dm-list {
-  margin: 0;
-  padding: 0 0 0 1.4em;
+/* DMを送るまでの2手順（紺のカードの中に置く） */
+.dm-lead { margin: 0 0 24px; font-size: .95rem; color: rgba(255, 255, 255, .92); }
+.dm-steps {
+  list-style: none;
+  max-width: 30em;
+  margin: 0 auto 18px;
+  padding: 0;
   display: grid;
+  gap: 14px;
+}
+.dm-steps li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 18px 18px 20px;
+  background: #fff;
+  border-radius: var(--radius);
+  color: var(--ink);
+}
+.dm-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 10px;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+.dm-num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--navy-900);
   color: #fff;
-  font-size: .95rem;
-  font-weight: 600;
-}
-.dm-list li { padding-left: 4px; }
-.dm-eg {
-  display: block;
-  margin-top: 4px;
   font-size: .8rem;
-  font-weight: 400;
-  line-height: 1.75;
-  color: rgba(255, 255, 255, .68);
 }
+.dm-template {
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--bg-tint);
+  border: 1px dashed #b9c7d4;
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: .95rem;
+  line-height: 1.9;
+  text-align: left;
+  white-space: pre-wrap;
+  -webkit-user-select: all;
+  user-select: all;
+}
+.dm-hint { margin: 0; font-size: .78rem; line-height: 1.7; color: var(--ink-soft); }
+.dm-copy {
+  min-height: 48px;
+  border: 2px solid var(--navy-900);
+  background: #fff;
+  color: var(--navy-900);
+  font-family: inherit;
+  cursor: pointer;
+}
+.dm-copy:hover { background: var(--bg-tint); }
+.dm-copy.is-done, .dm-copy.is-done:hover { background: var(--navy-900); color: #fff; }
+.dm-status { margin: 0; font-size: .8rem; color: var(--ink-soft); }
+/* 読み上げに残すため、空のときも要素は消さずに隙間だけ詰める */
+.dm-status:empty { margin-top: -12px; }
+.dm-steps .btn-ig { display: block; }
+/* ページの一番上からすぐ連絡できるボタン */
+.ph-dm { margin-top: 22px; }
+@media (max-width: 420px) {
+  .ph-dm { display: block; text-align: center; }
+}
+/* パソコンではプロフィールが開くので、その先の操作を添える */
+.dm-pc { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .dm-pc { display: block; }
+}
+/* 白い手順カードの中のフォーカス枠は、濃い色で見せる */
+.contact-box .dm-steps :focus-visible { outline-color: var(--blue-600); }
 
 /* Instagram への導線はグラデーションで一目で分かるようにする */
 .btn-ig {
@@ -1399,11 +1445,6 @@ body { line-break: strict; }
   color: #fff;
 }
 .btn-ig:hover { filter: brightness(1.08); background: linear-gradient(100deg, #fd5949 0%, #d6249f 55%, #285AEB 100%); }
-
-@media (max-width: 560px) {
-  .dm-format { padding: 18px 16px 16px; }
-  .dm-list { font-size: .9rem; }
-}
 
 /* 全国大会の現地相談＋Webフォーム。
    紺のDMカードのすぐ下に置くので、白地で対比させる */
@@ -1437,12 +1478,29 @@ body { line-break: strict; }
   font-weight: 700;
   letter-spacing: .06em;
 }
+.fb-who {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 0;
+}
+.fb-who li {
+  padding: 3px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-tint);
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
 .fb-text {
-  margin: 0 0 24px;
-  font-size: .9rem;
-  line-height: 1.95;
+  margin: 0 0 22px;
+  font-size: .86rem;
+  line-height: 1.9;
   color: var(--ink-soft);
-  text-align: left;
 }
 .btn-form {
   display: inline-flex;
@@ -1456,7 +1514,6 @@ body { line-break: strict; }
 
 @media (max-width: 560px) {
   .form-box { padding: 26px 20px 22px; }
-  .fb-text { font-size: .86rem; }
   .btn-form { width: 100%; justify-content: center; }
 }
 
@@ -1467,7 +1524,7 @@ body { line-break: strict; }
   flex-wrap: wrap;
   margin-bottom: 22px;
 }
-.contact-box .note { color: rgba(255,255,255,.6); }
+.contact-box .note { color: rgba(255,255,255,.85); }
 
 /* ---------- Footer ---------- */
 .site-footer {
@@ -2047,7 +2104,7 @@ body { line-break: strict; }
    見学・相談ページの補足
    ============================================================ */
 .contact-guide {
-  margin-top: 44px;
+  margin-top: 20px;
   background: #fff;
   border: 1px solid var(--line);
   border-left: 3px solid var(--red);
@@ -2063,16 +2120,18 @@ body { line-break: strict; }
 }
 .cg-list {
   list-style: none;
-  margin: 0 0 18px;
+  margin: 0 0 16px;
   padding: 0;
   display: grid;
-  gap: 11px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17em), 1fr));
+  gap: 10px 24px;
 }
 .cg-list li {
   position: relative;
   padding-left: 24px;
   font-size: .92rem;
-  color: var(--ink-soft);
+  font-weight: 700;
+  color: var(--navy-900);
 }
 .cg-list li::before {
   content: "";
@@ -2093,7 +2152,7 @@ body { line-break: strict; }
   .page-head + .section { padding-top: 54px; }
   .movie { padding: 44px 0 58px; }
   .pillars { padding-bottom: 66px; }
-  .contact-guide { margin-top: 32px; padding: 24px 20px 20px; }
+  .contact-guide { padding: 24px 20px 20px; }
 }
 
 /* ============================================================
@@ -2920,8 +2979,6 @@ main:focus { outline: none; }
 
 /* ---------- 薄すぎる文字 ---------- */
 .wk-cell.is-off, .wk-cell.is-rest { opacity: 1; }
-.dm-sub { color: rgba(255, 255, 255, .82); }
-.dm-eg { color: rgba(255, 255, 255, .86); }
 .coach-block .note { color: rgba(255, 255, 255, .76); }
 
 /* ---------- 指で押しやすい大きさ（44px 前後） ---------- */

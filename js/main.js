@@ -153,3 +153,33 @@ if ('IntersectionObserver' in window) {
 
 // iPhone で、押している間の見た目（:active）が出るようにする
 document.addEventListener('touchstart', () => {}, { passive: true });
+
+// ---- 見学・相談：DMの下書きをコピーする ----
+document.querySelectorAll('[data-copy]').forEach((btn) => {
+  const source = document.getElementById(btn.dataset.copy);
+  const status = btn.parentElement.querySelector('[role="status"]');
+  const label = btn.textContent;
+  let timer = 0;
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(source.textContent.trim());
+      btn.textContent = 'コピーしました';
+      btn.classList.add('is-done');
+      status.textContent = '次は、DMを開いて貼り付けてください。';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        btn.textContent = label;
+        btn.classList.remove('is-done');
+      }, 4000);
+    } catch (e) {
+      // コピーできない場合は、文を選択した状態にして手でコピーしてもらう
+      window.getSelection().selectAllChildren(source);
+      status.textContent = '選択された文を長押しして、コピーしてください。';
+    }
+  });
+});
+
+// スマホ・タブレットではDMの画面を直接開く（パソコン版のInstagramは未対応）
+if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) {
+  document.querySelectorAll('a[data-dm]').forEach((link) => { link.href = link.dataset.dm; });
+}
