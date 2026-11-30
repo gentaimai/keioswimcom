@@ -94,6 +94,9 @@ a { color: inherit; }
   background: linear-gradient(to bottom,
     var(--navy-900) env(safe-area-inset-top, 0px),
     #fff env(safe-area-inset-top, 0px));
+  /* 上の shorthand は背景色を透明に戻す。iOS 26 以降の Safari は固定要素の
+     背景色で時刻まわりを塗るので、ヘッダーと同じ白を明示する */
+  background-color: #fff;
   padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
   border-bottom: 0;
 }
@@ -2889,10 +2892,17 @@ html:not(.has-fx) .reveal { transition: opacity .7s var(--ease-out), transform .
     /* 閉じている間は画面の上へ完全に逃がす。
        ノッチ分だけ下がった位置から -125% では、最後のリンクが帯に残って見えるため */
     transform: translateY(calc(-100% - 68px - env(safe-area-inset-top, 0px) - 12px));
-    transition: transform .32s ease;
-    box-shadow: 0 20px 40px rgba(6, 24, 47, .12);
+    /* 閉じている間は非表示にして影も消す。画面外でも固定要素の影が端にかかると、
+       iPhone の Safari が上下のバー周りを単色で塗ることがある */
+    visibility: hidden;
+    transition: transform .32s ease, visibility 0s .32s, box-shadow .32s ease;
   }
-  .nav.is-open { transform: translateY(0); }
+  .nav.is-open {
+    transform: translateY(0);
+    visibility: visible;
+    box-shadow: 0 20px 40px rgba(6, 24, 47, .12);
+    transition: transform .32s ease, visibility 0s, box-shadow .32s ease;
+  }
   .nav a { padding: 15px 28px; border-bottom: 1px solid var(--line); font-size: .88rem; }
   .nav a::after { display: none; }
 
