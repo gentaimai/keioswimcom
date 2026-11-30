@@ -3025,3 +3025,45 @@ html.lenis { scroll-behavior: auto; }
   .pdf-link:hover .pdf-arrow, .vplayer:hover .vp-thumb, .es:hover .es-bg { transform: none; }
   .vplayer:hover .vp-play { transform: translate(-50%, -50%); }
 }
+
+/* ============================================================
+   iPhone の Safari で、上下のバーの裏まで中身を続けて見せる
+   実機で確かめた帯の原因は2つ：
+   1. ページ最上段が単色だと、その色で下のバー周りが塗られる
+   2. 画面いっぱいの sticky 要素があると、背景色の帯が出る
+   ============================================================ */
+@media (max-width: 780px), (hover: none) and (pointer: coarse) {
+  /* 原因1：最上段にあるヘッダーに透明な画像を重ね、Safari に単色とみなさせない。
+     見た目は上の .site-header のまま（グラデーションの指定は同じもの） */
+  .site-header {
+    background-image:
+      url("data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"),
+      linear-gradient(to bottom,
+        var(--navy-900) env(safe-area-inset-top, 0px),
+        #fff env(safe-area-inset-top, 0px));
+  }
+}
+
+/* 原因2：sticky の代わりに、スクロールした分だけステージを下へ動かして追いかけさせる。
+   対応していないブラウザは、上の sticky のまま */
+@supports (animation-timeline: view()) {
+  @media (max-width: 780px), (hover: none) and (pointer: coarse) {
+    /* 高さを変えるときは、下の hs-follow の値も合わせる */
+    .hs-track {
+      height: 320vh;
+      overflow: clip;
+      view-timeline: --hs-track block;
+      /* 指定しないと html の scroll-padding-top のぶん、ステージが下へずれる */
+      view-timeline-inset: 0px;
+    }
+    .hs-stage {
+      position: relative;
+      animation: hs-follow linear both;
+      animation-timeline: --hs-track;
+      animation-range: contain;
+    }
+  }
+}
+@keyframes hs-follow {
+  to { transform: translateY(calc(320vh - 100dvh)); }
+}
