@@ -7,20 +7,22 @@
 <title>Safari のバー確認</title>
 <style>
   /* iPhone の Safari で上下のバー周りが白くなる原因を切り分けるためのページ。
-     ページの背景をオレンジにして、帯の色の出どころを見分ける。
+     白いのは固定ヘッダーと閉じたメニューだけにして、帯の色の出どころを見分ける。
+       紫 → Safari が一番上にあった説明欄の色を使っている
        オレンジ → Safari がページの背景色で塗っている
-       白・灰色 → 固定要素の色か、端末側の設定
-       しま模様が透ける → 正常 */
+       白・灰色 → 固定要素の色か、Safari 自体の色
+       しま模様や写真が透ける → 正常 */
   * { box-sizing: border-box; }
   html, body { margin: 0; background: #ff9500; }
   body { font: 15px/1.7 -apple-system, BlinkMacSystemFont, sans-serif; color: #111; }
 
-  .panel { margin: 0; padding: 96px 20px 24px; background: #fff7e8; }
+  /* 一番上で画面の下端まで紫になるよう、画面より背を高くする */
+  .panel { min-height: 110vh; min-height: 110lvh; margin: 0; padding: 96px 20px 24px; background: #6b2fb3; color: #fff; }
   .panel h1 { margin: 0 0 10px; font-size: 20px; line-height: 1.4; }
   .panel p { margin: 0 0 12px; }
   .variants { display: grid; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
-  .variants a { display: block; padding: 11px 14px; border: 2px solid #06182f; border-radius: 8px; color: #06182f; text-decoration: none; font-weight: 700; }
-  .variants a[aria-current] { background: #06182f; color: #fff; }
+  .variants a { display: block; padding: 11px 14px; border: 2px solid #fff; border-radius: 8px; color: #fff; text-decoration: none; font-weight: 700; }
+  .variants a[aria-current] { background: #fff; color: #6b2fb3; }
   .readout { margin: 0; font: 12px/1.6 ui-monospace, Menlo, monospace; white-space: pre-wrap; }
 
   .stripe { display: grid; place-items: center; height: 120px; color: #fff; font-size: 40px; font-weight: 800; }
@@ -67,7 +69,7 @@
 
 <div class="panel">
   <h1 id="title"></h1>
-  <p>上下のバー周りに何が見えるかを、一番上と少しスクロールした所の両方で見てください。切り替えたら一度再読み込みしてください。</p>
+  <p>第2版。切り替えたら一度再読み込みし、一番上から下へスクロールして、下の帯の色を見てください（紫・オレンジ・白・透ける）。</p>
   <ul class="variants" id="variants"></ul>
   <pre class="readout" id="readout"></pre>
 </div>
