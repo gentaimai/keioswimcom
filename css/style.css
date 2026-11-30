@@ -173,11 +173,11 @@ a { color: inherit; }
   display: grid;
   place-items: center;
   flex: none;
-  width: 40px; height: 40px;
+  width: 44px; height: 44px;
   border-radius: var(--radius);
   transition: transform .2s var(--ease-out);
 }
-.nav-ig svg { width: 26px; height: 26px; display: block; }
+.nav-ig svg { width: 33px; height: 33px; display: block; }
 .nav-ig:hover { transform: scale(1.08); }
 
 .nav-cta {
@@ -2618,8 +2618,8 @@ html:not(.has-fx) .reveal { transition: opacity .7s var(--ease-out), transform .
   .brand-en { font-size: .82rem; letter-spacing: .06em; }
   .brand-main { font-size: .56rem; letter-spacing: 0; }
   .nav-actions { gap: 7px; }
-  .nav-ig { width: 32px; height: 32px; }
-  .nav-ig svg { width: 22px; height: 22px; }
+  .nav-ig { width: 36px; height: 36px; }
+  .nav-ig svg { width: 29px; height: 29px; }
   .nav-cta { font-size: .72rem; padding: 9px 12px; }
 }
 
@@ -2649,8 +2649,9 @@ html:not(.has-fx) .reveal { transition: opacity .7s var(--ease-out), transform .
 
   .nav-toggle { display: flex; }
   .nav-actions { margin-left: auto; gap: 8px; }
-  .nav-ig { width: 36px; height: 36px; }
-  .nav-ig svg { width: 24px; height: 24px; }
+  /* 横幅はマークぎりぎりにする（押せる範囲は下の ::after で広げている） */
+  .nav-ig { width: 32px; height: 40px; }
+  .nav-ig svg { width: 31px; height: 31px; }
   .nav-inner { gap: 6px; }
   .brand { gap: 7px; }
   .brand-logo { width: 36px; }
@@ -2756,12 +2757,12 @@ html:not(.has-fx) .reveal { transition: opacity .7s var(--ease-out), transform .
   .brand-main { display: none; }
   .brand-en { font-size: .74rem; letter-spacing: .06em; }
   .nav-actions { gap: 4px; }
-  .nav-ig { width: 32px; height: 32px; }
-  .nav-ig svg { width: 21px; height: 21px; }
+  .nav-ig { width: 29px; height: 36px; }
+  .nav-ig svg { width: 28px; height: 28px; }
   .nav-cta { font-size: .71rem; padding: 9px 7px; }
 }
 /* さらに狭い端末はロゴのみ（部名はロゴ内に入っている） */
-@media (max-width: 344px) {
+@media (max-width: 354px) {
   .brand-text { display: none; }
 }
 
@@ -2897,7 +2898,7 @@ main:focus { outline: none; }
 .nav-toggle { width: 44px; height: 44px; }
 /* 見た目は変えずに、押せる範囲だけ広げる */
 .nav-ig { position: relative; }
-.nav-ig::after { content: ""; position: absolute; inset: -6px -3px; }
+.nav-ig::after { content: ""; position: absolute; inset: -6px -4px; }
 .footer-nav { row-gap: 0; }
 .footer-nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .crumb a { padding-block: 11px; margin-block: -11px; }
