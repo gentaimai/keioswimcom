@@ -302,7 +302,7 @@ a { color: inherit; }
 .cs-q, .cs-day-h, .cg-title, .pdf-text,
 .hs-copy, .hs-body, .st-lead, .st-main,
 .parents-title, .parents-lead,
-.vp-title, .wk-th, .wk-cell,
+.vp-title, .wk-th, .wk-cell, .cc-cat,
 .dorm-note, .cert-title, .coach-role,
 .faq summary, .contact-box h2, .contact-box h3, .pcard h3,
 .fb-title, .fb-text, .cb-lead, .cb-text,
@@ -947,6 +947,62 @@ body { line-break: strict; }
    卒業後の進路
    ============================================================ */
 /* 段組みで隙間なく詰める（カードごとに高さが違っても余白が出ない） */
+.career-grid {
+  column-count: 4;
+  column-gap: 18px;
+}
+
+.career-card {
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  margin: 0 0 18px;
+  padding: 16px 18px 18px;
+  background: var(--bg-tint);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--navy-800);
+  border-radius: var(--radius);
+  transition: border-top-color .2s, box-shadow .2s;
+}
+.career-card:hover {
+  background: #fff;
+  border-top-color: var(--red);
+  box-shadow: 0 10px 26px rgba(10, 37, 69, .1);
+}
+
+.cc-cat {
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-serif);
+  font-size: .98rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--navy-800);
+}
+
+.cc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: .81rem;
+  line-height: 1.95;
+  color: var(--ink-soft);
+}
+.cc-list li { display: inline; }
+.cc-list li + li::before {
+  content: "／";
+  margin: 0 .15em;
+  color: var(--line);
+}
+
+@media (max-width: 1040px) { .career-grid { column-count: 3; } }
+@media (max-width: 780px)  { .career-grid { column-count: 2; column-gap: 12px; }
+  .career-card { margin-bottom: 12px; padding: 13px 14px 15px; }
+  .cc-cat { font-size: .88rem; margin-bottom: 8px; padding-bottom: 6px; }
+  .cc-list { font-size: .75rem; line-height: 1.85; }
+}
+@media (max-width: 360px)  { .career-grid { column-count: 1; } }
 
 /* ============================================================
    06. 保護者の方へ（別枠）
@@ -1757,6 +1813,59 @@ body { line-break: strict; }
 
 /* 進路実績 */
 .future { margin-top: 22px; }
+.fc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 11px;
+}
+.fc-card {
+  position: relative;
+  padding: 13px 14px 12px;
+  border-radius: 8px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.13);
+  backdrop-filter: blur(6px);
+  transition: background .25s, border-color .25s, transform .25s var(--ease-out);
+}
+.fc-card:hover {
+  background: rgba(255,255,255,.12);
+  border-color: rgba(255,255,255,.34);
+  transform: translateY(-3px);
+}
+.fc-no {
+  display: block;
+  margin-bottom: 5px;
+  font-family: var(--font-serif);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  color: var(--blue-400);
+}
+.fc-title {
+  margin: 0 0 9px;
+  font-size: .8rem;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: .02em;
+  color: #fff;
+}
+.fc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fc-list li {
+  font-size: .68rem;
+  line-height: 1.5;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.1);
+  color: rgba(255,255,255,.9);
+  white-space: nowrap;
+}
 .fu-more {
   display: inline-block;
   margin-top: 18px;
@@ -1770,11 +1879,36 @@ body { line-break: strict; }
 }
 .fu-more:hover { border-bottom-color: var(--red); color: var(--blue-400); }
 
+@media (max-width: 900px) {
+  .fc-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+}
 @media (max-width: 780px) {
   .hs-slide-wide .hs-inner { max-height: calc(100svh - 78px); }
   .hs-copy-sm { margin-bottom: 12px; }
   .future { margin-top: 16px; padding-top: 14px; }
   /* 縦に積むと1画面に収まらないため、横スワイプの1列にする */
+  .fc-grid {
+    display: flex;
+    grid-template-columns: none;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0 0 6px;
+    scrollbar-width: none;
+  }
+  .fc-grid::-webkit-scrollbar { display: none; }
+  .fc-card {
+    /* 動く写真の上のぼかしは重いので、スマホでは使わない */
+    backdrop-filter: none;
+    flex: 0 0 76%;
+    scroll-snap-align: start;
+    padding: 13px 13px 12px;
+    border-radius: 8px;
+  }
+  .fc-no { font-size: .66rem; margin-bottom: 4px; }
+  .fc-title { font-size: .73rem; margin-bottom: 7px; line-height: 1.5; }
+  .fc-list { gap: 4px; }
+  .fc-list li { font-size: .6rem; padding: 3px 7px; }
   .fu-more { margin-top: 11px; font-size: .74rem; }
   .hs-body { line-height: 1.75; }
 }
@@ -1783,6 +1917,9 @@ body { line-break: strict; }
   .hs-copy-sm { font-size: clamp(1.02rem, 3vw, 1.5rem); margin-bottom: 9px; }
   .hs-body { font-size: .75rem; line-height: 1.65; }
   .future { margin-top: 13px; padding-top: 11px; }
+  .fc-card { padding: 10px 11px 9px; }
+  .fc-title { font-size: .69rem; }
+  .fc-list li { font-size: .57rem; padding: 2px 6px; }
   .fu-more { margin-top: 8px; font-size: .7rem; }
 }
 
@@ -2738,7 +2875,7 @@ html.lenis { scroll-behavior: auto; }
 
 /* タッチ端末では hover の移動を出さない（タップ後に浮いたまま残るため） */
 @media (hover: none), (pointer: coarse) {
-  .btn:hover, .pillar:hover, .itv:hover, .pdf-link:hover,
+  .btn:hover, .pillar:hover, .itv:hover, .fc-card:hover, .pdf-link:hover,
   .nav-ig:hover, .pillar:hover .pillar-btn, .pillar:hover .pb-arrow,
   .pdf-link:hover .pdf-arrow, .vplayer:hover .vp-thumb, .es:hover .es-bg { transform: none; }
   .vplayer:hover .vp-play { transform: translate(-50%, -50%); }
@@ -2823,6 +2960,7 @@ main:focus { outline: none; }
 .copyright { font-size: .75rem; color: rgba(255, 255, 255, .64); }
 
 /* トップの進路一覧 */
+.fc-list li { font-size: .75rem; }
 
 /* ---------- 薄すぎる文字 ---------- */
 .wk-cell.is-off, .wk-cell.is-rest { opacity: 1; }
@@ -2842,6 +2980,9 @@ main:focus { outline: none; }
 @media (max-width: 780px) {
   .nav-cta { display: inline-flex; align-items: center; min-height: 44px; font-size: .78rem; }
 
+  .fc-no { font-size: .75rem; }
+  .fc-title { font-size: .84rem; }
+  .fc-list li { font-size: .75rem; padding: 3px 8px; }
   .fu-more { margin-top: 6px; padding-block: 10px 3px; font-size: .84rem; }
 
   /* 写真の上の文章は、上の方まで暗くして読めるようにする */
@@ -2862,6 +3003,12 @@ main:focus { outline: none; }
 }
 
 /* 画面が低い端末は、1画面に収まる範囲で大きくする */
+@media (max-height: 700px) {
+  .fc-card { padding: 9px 10px 8px; }
+  .fc-title { font-size: .75rem; margin-bottom: 5px; }
+  .fc-list { gap: 3px; }
+  .fc-list li { font-size: .69rem; padding: 1px 6px; }
+}
 
 /* 部名（和文）はヘッダーでいちばん小さかったので少し大きくする */
 .brand-main { font-size: .66rem; }
@@ -2870,84 +3017,6 @@ main:focus { outline: none; }
 /* 押したときの手応え（以前は Motion ライブラリで行っていたもの） */
 @media (prefers-reduced-motion: no-preference) {
   :where(.btn, .nav-cta, .pillar, .vplayer, .itv-toggle, .pdf-link, .btn-form, .btn-ig):active { scale: .97; }
-}
-
-/* ---------- 勤務先は分類せず、名前をそのまま並べて見せる ---------- */
-/* トップのファーストビュー3枚目 */
-.fc-label { margin: 0 0 10px; font-size: .75rem; font-weight: 700; letter-spacing: .16em; color: var(--blue-400); }
-.fc-wall {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 16px;
-  max-width: 62em;
-  margin: 0;
-  padding: 0;
-}
-.fc-wall li { font-size: .82rem; line-height: 1.8; color: rgba(255, 255, 255, .86); white-space: nowrap; }
-.fc-wall li.is-big {
-  font-family: var(--font-serif);
-  font-size: clamp(1.08rem, 2.2vw, 1.6rem);
-  font-weight: 600;
-  letter-spacing: .02em;
-  color: #fff;
-}
-@media (max-width: 780px) {
-  .fc-wall { gap: 2px 12px; }
-  .fc-wall li { font-size: .75rem; line-height: 1.75; }
-}
-/* 画面が低い端末は1画面に収まる大きさにする */
-@media (max-height: 700px) {
-  .fc-label { margin-bottom: 6px; }
-  .fc-wall { gap: 0 10px; }
-  .fc-wall li { font-size: .69rem; line-height: 1.65; }
-  .fc-wall li.is-big { font-size: .95rem; }
-}
-
-/* 就職先一覧：知られた名前を大きく、残りは詰めて並べる */
-.career-wall ul { list-style: none; margin: 0; padding: 0; }
-.cw-top {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-}
-.cw-top li {
-  display: grid;
-  place-items: center;
-  min-height: 84px;
-  padding: 12px 8px;
-  background: #fff;
-  font-family: var(--font-serif);
-  font-size: clamp(1rem, 1.9vw, 1.35rem);
-  font-weight: 600;
-  line-height: 1.5;
-  text-align: center;
-  color: var(--navy-900);
-  /* 名前の途中では折らず、<wbr> の位置で改行する */
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
-/* 22社なので、4列と2列のどちらでも最後の行が欠けないよう調整する */
-.cw-top li:nth-last-child(-n+2) { grid-column: span 2; }
-.cw-more {
-  margin: 34px 0 14px;
-  font-size: .8rem;
-  font-weight: 700;
-  letter-spacing: .2em;
-  text-align: center;
-  color: var(--red);
-}
-.cw-rest { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; }
-.cw-rest li { font-size: .95rem; font-weight: 600; line-height: 1.9; color: var(--ink); white-space: nowrap; }
-@media (max-width: 780px) {
-  .cw-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cw-top li { min-height: 60px; padding: 10px 6px; font-size: .95rem; }
-  .cw-top li:nth-last-child(-n+2) { grid-column: auto; }
-  .cw-rest { gap: 2px 16px; }
-  .cw-rest li { font-size: .82rem; }
 }
 
 /* ---------- 入試ガイド：科目と概要は、押したときだけ開く ---------- */

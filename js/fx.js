@@ -152,7 +152,7 @@
 
     const play = (slide) => {
       const chars = slide.querySelectorAll('.fx-char-in');
-      const blocks = slide.querySelectorAll('.hs-copy, .hs-body, .fc-label, .fc-wall, .fu-more');
+      const blocks = slide.querySelectorAll('.hs-copy, .hs-body, .fc-card, .fu-more');
       if (chars.length) {
         gsap.fromTo(chars, { yPercent: 110 }, {
           yPercent: 0, duration: 1.1, ease: EASE, stagger: 0.035, delay: 0.2, overwrite: true,
