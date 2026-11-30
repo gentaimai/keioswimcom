@@ -1837,15 +1837,15 @@ body { line-break: strict; }
 }
 /* TODO: 慶應ジャージのバックショット撮影後に差し替え（暫定でプール全景を使用） */
 .hs-bg-1 {
-  --shot: url("../images/facility/pool.jpg");
+  --shot: url("../images/facility/pool.webp");
   --fallback: linear-gradient(155deg, #06182f 0%, #103459 55%, #1b6ca8 100%);
 }
 .hs-bg-2 {
-  --shot: url("../images/hero/slide2.jpg");
+  --shot: url("../images/hero/slide2.webp");
   --fallback: linear-gradient(200deg, #0a2545 0%, #1b6ca8 60%, #4a9fd8 100%);
 }
 .hs-bg-3 {
-  --shot: url("../images/hero/slide3.jpg");
+  --shot: url("../images/hero/slide3.webp");
   --fallback: linear-gradient(140deg, #06182f 0%, #12325a 50%, #0a2545 100%);
 }
 
@@ -2295,7 +2295,7 @@ body { line-break: strict; }
 .es:hover .es-bg { transform: scale(1.06); }
 /* url() を含むカスタムプロパティは、変数を使う側（このCSS）を基準に
    解決されるため、パスはここで持つ */
-.es-1 { --shot: url("../images/facility/pool.jpg"); }
+.es-1 { --shot: url("../images/facility/pool.webp"); }
 /* 元写真は正方形。他と同じ帯の高さだと中央の細い一帯しか映らず、
    プールだと分かりにくいので、ここだけ高くして天井〜レーンまで見せる */
 .es-1 { min-height: clamp(340px, 52vw, 580px); }
@@ -2305,9 +2305,9 @@ body { line-break: strict; }
     var(--shot);
   background-position: 50% 56%;
 }
-.es-2 { --shot: url("../images/facility/startblock.jpg"); }
+.es-2 { --shot: url("../images/facility/startblock.webp"); }
 /* 帯状に切り取られるので、選手が入る位置に寄せる */
-.es-3 { --shot: url("../images/facility/gym-training.jpg"); }
+.es-3 { --shot: url("../images/facility/gym-training.webp"); }
 .es-3 .es-bg { background-position: 50% 32%; }
 .es-body {
   position: relative;
@@ -2824,7 +2824,7 @@ html:not(.has-fx) .reveal { transition: opacity .7s var(--ease-out), transform .
 }
 
 /* ナビ項目が増えたぶん、ハンバーガーに切り替わる直前を詰める */
-@media (max-width: 940px) and (min-width: 781px) {
+@media (max-width: 940px) and (min-width: 780.02px) {
   /* メニュー名が長くなったぶん、ハンバーガーに切り替わる直前は
      781px でも1行に収まるところまで詰める */
   .nav { gap: 8px; }
@@ -3067,3 +3067,99 @@ html.lenis { scroll-behavior: auto; }
 @keyframes hs-follow {
   to { transform: translateY(calc(320vh - 100dvh)); }
 }
+
+/* ============================================================
+   UI/UX の点検（読みやすさ・押しやすさ・キーボード操作）
+   上の指定を上書きするため、この位置に置く。
+   ヘッダーより上や画面の端に固定する部品は足さない
+   （iPhone の Safari で帯が再発するため。1つ前の項を参照）
+   ============================================================ */
+
+/* ---------- キーボード操作 ---------- */
+/* 本文へ移動：ふだんは画面外。Tab キーで選ぶと現れる */
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -100px;
+  z-index: 200;
+  padding: 12px 18px;
+  border-radius: var(--radius);
+  background: var(--navy-900);
+  color: #fff;
+  font-size: .9rem;
+  font-weight: 700;
+}
+.skip-link:focus { top: 8px; }
+main:focus { outline: none; }
+:where(a, button, summary):focus-visible { outline: 3px solid var(--blue-600); outline-offset: 2px; }
+:where(.hs, .page-head, .site-footer, .contact-box, .es, .coach-block) :focus-visible,
+.pillar-a:focus-visible { outline-color: #fff; }
+
+/* ---------- 小さすぎる文字 ---------- */
+.section-eyebrow, .pg-eyebrow, .st-eyebrow, .vp-eyebrow, .parents-badge,
+.footer-jp, .crumb, .pcard-no, .cg-tag, .fb-badge { font-size: .75rem; }
+.cert-region, .cert-route, .cert-fields dt, .cert-kana { font-size: .75rem; }
+.cert-role { font-size: .82rem; }
+.br-val small, .lg-val small, .wk-th small { font-size: .75rem; }
+.pagenav a span { font-size: .7rem; }
+.copyright { font-size: .75rem; color: rgba(255, 255, 255, .64); }
+
+/* トップの進路一覧 */
+.fc-list li { font-size: .75rem; }
+
+/* ---------- 薄すぎる文字 ---------- */
+.wk-cell.is-off, .wk-cell.is-rest { opacity: 1; }
+.dm-sub { color: rgba(255, 255, 255, .82); }
+.dm-eg { color: rgba(255, 255, 255, .86); }
+.coach-block .note { color: rgba(255, 255, 255, .76); }
+
+/* ---------- 指で押しやすい大きさ（44px 前後） ---------- */
+.brand { min-height: 44px; }
+.nav-toggle { width: 44px; height: 44px; }
+/* 見た目は変えずに、押せる範囲だけ広げる */
+.nav-ig { position: relative; }
+.nav-ig::after { content: ""; position: absolute; inset: -6px -3px; }
+.footer-nav { row-gap: 0; }
+.footer-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.crumb a { padding-block: 11px; margin-block: -11px; }
+.pcard-link { padding-block: 9px; }
+
+@media (max-width: 780px) {
+  .nav-cta { display: inline-flex; align-items: center; min-height: 44px; font-size: .78rem; }
+
+  .fc-no { font-size: .75rem; }
+  .fc-title { font-size: .84rem; }
+  .fc-list li { font-size: .75rem; padding: 3px 8px; }
+  .fu-more { margin-top: 6px; padding-block: 10px 3px; font-size: .84rem; }
+
+  /* 写真の上の文章は、上の方まで暗くして読めるようにする */
+  .es-bg {
+    background-image:
+      linear-gradient(180deg, rgba(6,24,47,.5) 0%, rgba(6,24,47,.68) 45%, rgba(6,24,47,.92) 100%),
+      var(--shot);
+  }
+  .es-1 .es-bg {
+    background-image:
+      linear-gradient(180deg, rgba(6,24,47,0) 0%, rgba(6,24,47,.5) 38%, rgba(6,24,47,.92) 100%),
+      var(--shot);
+  }
+
+  /* 長い文章は中央そろえにせず、左そろえで読みやすくする */
+  .contact-box > p { text-align: left; }
+}
+
+@media (max-width: 400px) {
+  .nav-cta { font-size: .75rem; }
+}
+
+/* 画面が低い端末は、1画面に収まる範囲で大きくする */
+@media (max-height: 700px) {
+  .fc-card { padding: 9px 10px 8px; }
+  .fc-title { font-size: .75rem; margin-bottom: 5px; }
+  .fc-list { gap: 3px; }
+  .fc-list li { font-size: .69rem; padding: 1px 6px; }
+}
+
+/* 部名（和文）はヘッダーでいちばん小さかったので少し大きくする */
+.brand-main { font-size: .66rem; }
+@media (max-width: 940px) { .brand-main { font-size: .6rem; } }

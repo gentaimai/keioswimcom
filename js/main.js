@@ -18,6 +18,24 @@ nav.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', closeNav);
 });
 
+// Esc キーと、メニューの外を押したときも閉じる
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || !nav.classList.contains('is-open')) return;
+  closeNav();
+  toggle.focus();
+});
+document.addEventListener('click', (e) => {
+  if (!nav.contains(e.target) && !toggle.contains(e.target)) closeNav();
+});
+
+// ---- 本文へ移動（スクロールだけでなく、キーボードの位置も本文へ移す） ----
+const skip = document.querySelector('.skip-link');
+if (skip) {
+  skip.addEventListener('click', () => {
+    document.getElementById('main').focus({ preventScroll: true });
+  });
+}
+
 // ---- 合格体験記のアコーディオン ----
 document.querySelectorAll('.itv-toggle').forEach((btn) => {
   btn.addEventListener('click', () => {
