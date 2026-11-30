@@ -1788,19 +1788,23 @@ body { line-break: strict; }
    ============================================================ */
 .hs { position: relative; }
 /* トラックの高さ = 固定したままスクロールさせたい量 */
-.hs-track { height: 340vh; }
+.hs-track { height: 340vh; background: var(--navy-900); }
+/* スマホのブラウザ下部バーの裏まで写真を広げるため、高さは最大の画面（lvh）に合わせる。
+   背景色は .hs-track 側に置く（固定要素に色があると、iOS 26 の Safari が
+   下部バーの帯をその色で塗りつぶすことがある） */
 .hs-stage {
   position: sticky;
   top: 0;
   height: 100vh;
-  height: 100svh;
+  height: 100lvh;
   overflow: hidden;
-  background: var(--navy-900);
 }
 .hs-slide {
   position: absolute;
   inset: 0;
   display: grid;
+  /* 背景は全面、文字は下部バーに隠れない範囲（svh）の中央に置く */
+  padding-bottom: calc(100lvh - 100svh);
   align-content: center;
   opacity: 0;
   visibility: hidden;
@@ -2003,6 +2007,7 @@ body { line-break: strict; }
   position: absolute;
   left: 50%;
   bottom: 34px;
+  bottom: calc(34px + 100lvh - 100svh);
   transform: translateX(-50%);
   width: 1px;
   height: 54px;
@@ -2078,7 +2083,7 @@ body { line-break: strict; }
 @media (max-width: 780px) {
   .hs-track { height: 320vh; }
   .hs-dots { right: 16px; gap: 8px; }
-  .hs-scroll { bottom: 26px; height: 44px; }
+  .hs-scroll { bottom: 26px; bottom: calc(26px + 100lvh - 100svh); height: 44px; }
   .pillar-btn { width: 100%; justify-content: center; padding: 15px 20px; }
 }
 
