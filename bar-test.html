@@ -36,6 +36,12 @@
     display: flex; align-items: center;
     background-color: #fff; font-weight: 800;
   }
+  /* 直し案：見た目は白いまま、透明な画像を重ねて単色とみなさせない（本体と同じ指定） */
+  .site-header.is-clear {
+    background-image:
+      url("data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"),
+      linear-gradient(to bottom, #06182f env(safe-area-inset-top, 0px), #fff env(safe-area-inset-top, 0px));
+  }
   /* 直し案：端から離して浮かせる */
   .site-header.is-floating {
     top: calc(env(safe-area-inset-top, 0px) + 10px);
@@ -100,7 +106,7 @@
 
 <div class="panel">
   <h1 id="title"></h1>
-  <p>第4版。J・K・L を試してください。切り替えたら一度再読み込みし、一番上から下へスクロールして、上と下が透けるかを見てください。</p>
+  <p>第5版。M を試してください。切り替えたら一度再読み込みし、一番上から下へスクロールして、下が透けるかを見てください。</p>
   <ul class="variants" id="variants"></ul>
   <pre class="readout" id="readout"></pre>
 </div>
@@ -122,6 +128,7 @@
     j: { name: 'J　写真を固定しない＋今のヘッダー', header: 'bar', nav: true, breaker: true, flow: 'stack' },
     k: { name: 'K　写真を固定しない＋浮いたヘッダー', header: 'floating', nav: true, flow: 'stack' },
     l: { name: 'L　固定の見た目のまま＋浮いたヘッダー', header: 'floating', nav: true, flow: 'pin' },
+    m: { name: 'M　固定の見た目のまま＋前のヘッダー', header: 'bar', nav: true, flow: 'pin', clearTop: true },
   };
   const param = new URLSearchParams(location.search).get('v');
   const key = Object.hasOwn(VARIANTS, param) ? param : 'a';
@@ -147,7 +154,7 @@
   }
   if (v.header) {
     const h = document.createElement('header');
-    h.className = 'site-header' + (v.header === 'floating' ? ' is-floating' : '');
+    h.className = 'site-header' + (v.header === 'floating' ? ' is-floating' : '') + (v.clearTop ? ' is-clear' : '');
     h.textContent = 'KEIO SWIM TEAM';
     document.body.prepend(h);
   }
@@ -168,7 +175,7 @@
     const hero = document.getElementById('hero');
     const panel = document.querySelector('.panel');
     const photos = ['images/facility/pool.jpg', 'images/hero/slide2.jpg', 'images/hero/slide3.jpg'];
-    const links = ['j', 'k', 'l'].map((k) =>
+    const links = ['j', 'k', 'l', 'm'].map((k) =>
       `<a href="?v=${k}"${k === key ? ' aria-current="page"' : ''}>${k.toUpperCase()}</a>`).join('');
     const shots = photos.map((src, n) => `
       <div class="shot${n === 0 ? ' is-active' : ''}" style="background-image: linear-gradient(rgba(6,24,47,.35), rgba(6,24,47,.35)), url('${src}')">
