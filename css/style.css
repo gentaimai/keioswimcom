@@ -297,7 +297,7 @@ a { color: inherit; }
 .section-title, .section-catch, .section-lead,
 .pillar-title, .pillar-sub, .pillar-catch,
 .es-title, .es-text,
-.sup-label, .sup-title, .cf-label, .cf-title,
+.sup-label, .sup-title,
 .dt-title, .dt-note,
 .cs-q, .cs-day-h, .cg-title, .pdf-text,
 .hs-copy, .hs-body, .st-lead, .st-main, .st-sub,
@@ -306,14 +306,14 @@ a { color: inherit; }
 .dorm-note, .cert-title, .coach-role,
 .faq summary, .contact-box h2, .contact-box h3, .pcard h3,
 .fb-title, .fb-text, .cb-lead, .cb-text,
-.dm-lead, .dm-step, .dm-hint, .cg-list li {
+.dm-lead, .dm-step, .dm-hint, .cg-list li, .cf-points dd {
   word-break: keep-all;
   overflow-wrap: break-word;
 }
 
 /* 見出しは行長を揃え、本文は最終行に1〜2文字だけ残らないようにする */
 .pg-title, .section-title, .section-catch, .pillar-title,
-.es-title, .sup-title, .cf-title, .dt-title, .cs-q,
+.es-title, .sup-title, .dt-title, .cs-q,
 .cg-title, .pdf-text, .hs-copy, .st-main, .parents-title, .vp-title,
 .contact-box h2, .contact-box h3, .pcard h3, .faq summary, .fb-title {
   text-wrap: balance;
@@ -470,29 +470,21 @@ body { line-break: strict; }
 }
 .coach-body p { color: rgba(255,255,255,.82); font-size: .95rem; margin: 0 0 20px; }
 
-/* コーチ紹介の「実績」「役割」ブロック */
-.cf-block {
+/* コーチ紹介の「実績」「指導」は、1項目1文の一覧にする */
+.cf-points { margin: 0; }
+.cf-points > div {
   border-top: 1px solid rgba(255,255,255,.16);
-  padding-top: 22px;
-  margin-top: 24px;
+  padding: 16px 0;
 }
-.cf-label {
-  margin: 0 0 10px;
-  font-size: .7rem;
+.cf-points > div:last-child { padding-bottom: 0; }
+.cf-points dt {
+  margin: 0 0 6px;
+  font-size: .75rem;
   font-weight: 700;
   letter-spacing: .24em;
   color: var(--blue-400);
 }
-.cf-title {
-  margin: 0 0 14px;
-  font-family: var(--font-serif);
-  font-size: 1.12rem;
-  font-weight: 600;
-  line-height: 1.6;
-  letter-spacing: .03em;
-  color: #fff;
-}
-.cf-block p:last-child { margin-bottom: 0; }
+.cf-points dd { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.7; color: #fff; }
 
 /* ============================================================
    02. 合格体験記（証書デザイン / アコーディオン）
@@ -952,6 +944,8 @@ body { line-break: strict; }
   color: var(--ink-soft);
 }
 .faq details p a { color: var(--blue-600); font-weight: 700; }
+/* 回答は結論を先に1行で見せる */
+.faq-lead { display: block; margin-bottom: 4px; font-size: 1rem; color: var(--navy-900); }
 
 /* ============================================================
    05. 部の雰囲気
@@ -2667,7 +2661,6 @@ body { line-break: strict; }
   .dorm-spec { grid-template-columns: 1fr; gap: 0; }
   .dorm-caption { margin: 14px 0 26px; font-size: .83rem; }
   .dorm-spec > div { grid-template-columns: 5.4em 1fr; gap: 10px; padding: 13px 0; }
-  .cf-title { font-size: 1.02rem; }
 }
 
 @media (max-width: 420px) {
